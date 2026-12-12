@@ -1,9 +1,18 @@
 #include <AEEngine.h>
 #include <imgui/imgui.h>
 #include "Level 1.h"
-
-
+#include "../Game/particle.hh"
+#include "../Game/memoryPool.hh"
+#include "../Game/particleSystem.hh"
+#include "../Game/Allocator.hh"
 int mode = 0;
+
+MemoryPool<Particle> pool;
+ParticleAllocator allocator;
+//ParticleSystem particleSystem;
+//ParticleVector *numbers;
+
+//std::vector < Particle, Allocator<Particle>> numbers(allocator);
 
 bool ShowFrameworkMenu();
 
@@ -14,11 +23,28 @@ void Level_1_Load()
 
 void Level_1_Init()
 {
+	
+	//pool = new MemoryPool<Particle>();
+	//allocator = new ParticleAllocator();
+	//particleSystem = new ParticleSystem();
+	//numbers = new ParticleVector(*allocator);
+	//
+	////std::vector<Particle, ParticleAllocator> number(allocator);
+	////ParticleVector something(*allocator);
+	//
+	////numbers = new ParticleVector(allocator);
+	allocator.pool = &pool;
+	//particleSystem->numbers = numbers;
+	//particleSystem = ParticleSystem(allocator);
+	//std::vector < Particle, Allocator<Particle>> numbers(allocator);
 
 }
 
 void Level_1_Update()
 {
+	float dt = AEGetFrameTime();
+
+	//particleSystem.Update();
 	// core keyboard shortcuts and GUI, do not delete this code!
 	KeyboardInput();
 	bool guiActive = ShowFrameworkMenu();

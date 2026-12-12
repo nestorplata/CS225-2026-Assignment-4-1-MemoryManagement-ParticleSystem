@@ -1,0 +1,32 @@
+#pragma once
+#include <iostream>
+
+template <class T>
+class MemoryPool
+{
+	static const int POOL_SIZE = 1000; //number of chunks or slots in the pool
+	const static int ITEM_SIZE_IN_BYTES = sizeof(T);
+	char buffer[POOL_SIZE * ITEM_SIZE_IN_BYTES];
+	bool occupied[POOL_SIZE];
+public:
+	void* allocate(size_t bytes)
+	{
+		for (int i = 0; i < POOL_SIZE; ++i)
+		{
+			if (!occupied[i]) {
+				occupied[i] = true;
+				void* address = buffer + i * bytes;
+				return address;
+
+			}
+		}
+		std::abort();
+	}
+
+	void deallocate(void* ptr, size_t bytes)
+	{
+		char* address = static_cast<char*> (ptr);
+		int	index = (address -buffer) / bytes;
+		occupied[index] = false;
+	}
+};

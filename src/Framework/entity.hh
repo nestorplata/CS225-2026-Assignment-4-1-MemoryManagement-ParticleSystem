@@ -17,6 +17,7 @@ public:
     // Attach a component to the Entity
     void attach(Component* component);
     
+    //virtual void Init() = 0;
     // Update method for the entity, must be overriden and called from the game state Update method
     virtual void Update() = 0;
 
