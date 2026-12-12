@@ -6,8 +6,9 @@ int mode = 0;
 
 
 //ParticleSystem particleSystem;
-typedef std::vector < Particle, ParticleAllocator<Particle>> ParticleVector;
-
+typedef std::vector < Particle, Allocator<Particle>> ParticleVector;
+MemoryPool pool = MemoryPool();
+Allocator<Particle> allocator(&pool);
 
 
 //std::vector < Particle, Allocator<Particle>> numbers(allocator);
@@ -16,11 +17,12 @@ bool ShowFrameworkMenu();
 
 void Level_1_Load()
 {
-	MemoryPool pool;
-	ParticleAllocator<Particle> allocator;
-	allocator.pool = &pool;
-	ParticleVector numbers(allocator);
-
+	//MemoryPool();
+	
+	//pool = MemoryPool();
+	//allocator.pool = &pool;
+	ParticleVector numbers(std::move(allocator));
+	//numbers.push_back(Particle(1, 1, 1, 1));
 }
 
 void Level_1_Init()

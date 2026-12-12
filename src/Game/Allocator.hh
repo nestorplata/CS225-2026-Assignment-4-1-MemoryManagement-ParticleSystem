@@ -6,27 +6,27 @@
 #include "memoryPool.hh"
 
 template <typename T>
-class ParticleAllocator
+class Allocator
 {
 public:
     using value_type = T;
 
-    MemoryPool* pool =nullptr;
+    MemoryPool* pool;
 
-    ParticleAllocator(MemoryPool* p = nullptr) {};
+    Allocator(MemoryPool* pool) :pool(pool) {  };
 
     template<typename U>
-    ParticleAllocator(const ParticleAllocator<U>& other) {};
+    Allocator(const Allocator<U>& other) :pool(other.pool) {};
 
     T* allocate(std::size_t num_elements)
     {
-        void* ptr = pool->allocate(num_elements * sizeof(Particle));
+        void* ptr = pool->allocate(num_elements * sizeof(T));
         return static_cast <T*> (ptr);
     }
 
     void deallocate(T* ptr, std::size_t num_elements)
     {
-        pool->deallocate(ptr, num_elements * sizeof(Particle));
+        pool->deallocate(ptr, num_elements * sizeof(T));
     }
 };
 

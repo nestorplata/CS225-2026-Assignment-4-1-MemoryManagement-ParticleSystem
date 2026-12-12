@@ -5,9 +5,13 @@ class MemoryPool
 {
 	static const int POOL_SIZE = 1000; //number of chunks or slots in the pool
 	static const int ITEM_SIZE_IN_BYTES = sizeof(Particle);
-	char buffer[POOL_SIZE * ITEM_SIZE_IN_BYTES];
-	bool occupied[POOL_SIZE];
+	char buffer[POOL_SIZE * ITEM_SIZE_IN_BYTES] = { '\0'};
+	bool occupied[POOL_SIZE] = {false};
 public:
+	MemoryPool()
+	{
+
+	}
 	void* allocate(size_t bytes)
 	{
 		for (int i = 0; i < POOL_SIZE; ++i)
