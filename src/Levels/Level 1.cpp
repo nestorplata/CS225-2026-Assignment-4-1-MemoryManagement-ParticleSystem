@@ -1,16 +1,14 @@
 #include <AEEngine.h>
 #include <imgui/imgui.h>
 #include "Level 1.h"
-#include "../Game/particle.hh"
-#include "../Game/memoryPool.hh"
-#include "../Game/particleSystem.hh"
 #include "../Game/Allocator.hh"
 int mode = 0;
 
-MemoryPool<Particle> pool;
-ParticleAllocator allocator;
+
 //ParticleSystem particleSystem;
-//ParticleVector *numbers;
+typedef std::vector < Particle, ParticleAllocator<Particle>> ParticleVector;
+
+
 
 //std::vector < Particle, Allocator<Particle>> numbers(allocator);
 
@@ -18,6 +16,10 @@ bool ShowFrameworkMenu();
 
 void Level_1_Load()
 {
+	MemoryPool pool;
+	ParticleAllocator<Particle> allocator;
+	allocator.pool = &pool;
+	ParticleVector numbers(allocator);
 
 }
 
@@ -33,7 +35,6 @@ void Level_1_Init()
 	////ParticleVector something(*allocator);
 	//
 	////numbers = new ParticleVector(allocator);
-	allocator.pool = &pool;
 	//particleSystem->numbers = numbers;
 	//particleSystem = ParticleSystem(allocator);
 	//std::vector < Particle, Allocator<Particle>> numbers(allocator);

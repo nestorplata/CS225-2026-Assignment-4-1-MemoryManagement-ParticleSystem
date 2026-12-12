@@ -1,11 +1,10 @@
 #pragma once
 #include <iostream>
-
-template <class T>
+#include "particle.hh"
 class MemoryPool
 {
 	static const int POOL_SIZE = 1000; //number of chunks or slots in the pool
-	const static int ITEM_SIZE_IN_BYTES = sizeof(T);
+	static const int ITEM_SIZE_IN_BYTES = sizeof(Particle);
 	char buffer[POOL_SIZE * ITEM_SIZE_IN_BYTES];
 	bool occupied[POOL_SIZE];
 public:

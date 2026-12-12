@@ -5,7 +5,6 @@
 //#include <iostream>
 //class Particle;
 //class ParticleAllocator;
-//typedef std::vector < Particle,ParticleAllocator> ParticleVector;
 //class ParticleSystem :public Entity
 //{
 //public:
