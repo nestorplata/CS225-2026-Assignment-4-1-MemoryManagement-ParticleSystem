@@ -1,17 +1,17 @@
-//#pragma once
-//
-//#include"../Framework/entity.hh"
-////#include "../Game/Allocator.hh"
-//#include <iostream>
-//class Particle;
-//class ParticleAllocator;
-//class ParticleSystem :public Entity
-//{
-//public:
-//	ParticleVector *numbers;
-//public:
-//
-//	void Update() override;
-//	void Draw() override;
-//
-//};
+#pragma once
+#include <iostream>
+#include "Allocator.hh"
+#include "particle.hh"
+typedef std::vector < Particle, Allocator<Particle>> ParticleVector;
+
+class ParticleSystem :public Entity
+{
+public:
+	ParticleVector *Particles;
+public:
+
+	void Update() override;
+	void Draw() override;
+	~ParticleSystem();
+
+};

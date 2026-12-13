@@ -2,52 +2,43 @@
 #include <imgui/imgui.h>
 #include "Level 1.h"
 #include "../Game/Allocator.hh"
+
+#include "../Game/particleSystem.hh"
+#include <functional>
+#include <algorithm>
 int mode = 0;
 
 
 //ParticleSystem particleSystem;
-typedef std::vector < Particle, Allocator<Particle>> ParticleVector;
 MemoryPool pool = MemoryPool();
 Allocator<Particle> allocator(&pool);
+ParticleVector Particles(allocator);
+ParticleSystem particleSystem;
 
-
-//std::vector < Particle, Allocator<Particle>> numbers(allocator);
 
 bool ShowFrameworkMenu();
 
 void Level_1_Load()
 {
-	//MemoryPool();
 	
-	//pool = MemoryPool();
-	//allocator.pool = &pool;
-	ParticleVector numbers(std::move(allocator));
-	//numbers.push_back(Particle(1, 1, 1, 1));
+	
+	particleSystem.Particles = &Particles;
+	
 }
 
 void Level_1_Init()
 {
 	
-	//pool = new MemoryPool<Particle>();
-	//allocator = new ParticleAllocator();
-	//particleSystem = new ParticleSystem();
-	//numbers = new ParticleVector(*allocator);
-	//
-	////std::vector<Particle, ParticleAllocator> number(allocator);
-	////ParticleVector something(*allocator);
-	//
-	////numbers = new ParticleVector(allocator);
-	//particleSystem->numbers = numbers;
-	//particleSystem = ParticleSystem(allocator);
-	//std::vector < Particle, Allocator<Particle>> numbers(allocator);
+
+
 
 }
 
 void Level_1_Update()
 {
 	float dt = AEGetFrameTime();
-
-	//particleSystem.Update();
+	particleSystem.Update();
+	
 	// core keyboard shortcuts and GUI, do not delete this code!
 	KeyboardInput();
 	bool guiActive = ShowFrameworkMenu();
@@ -56,16 +47,17 @@ void Level_1_Update()
 
 void Level_1_Render()
 {
+	particleSystem.Draw();
 	// clear frame buffer, do not delete this code
 	AEGfxSetClearColor(AEGfxColor(0, 0, 0));
 	AEGfxClearBuffer();
-
 }
 
 void Level_1_Free()
 {
 	// Clean up particle system
-
+	
+	particleSystem.~ParticleSystem();
 }
 
 void Level_1_Unload()
