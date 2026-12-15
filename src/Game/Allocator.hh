@@ -5,28 +5,35 @@
 #include <cstddef>
 #include "memoryPool.hh"
 
-template <typename T>
-class Allocator
+class ParticleAllocator
 {
 public:
-    using value_type = T;
 
     MemoryPool* pool;
+    using value_type = Particle;
 
-    Allocator(MemoryPool* pool) :pool(pool) {  };
-
+    ParticleAllocator(MemoryPool* pool = nullptr):pool(pool) {};
+    template <class U > 
+    struct rebind {
+        using other = ParticleAllocator;
+    };
     template<typename U>
-    Allocator(const Allocator<U>& other) :pool(other.pool) {};
-
-    T* allocate(std::size_t num_elements)
+    ParticleAllocator(const ParticleAllocator& other) :pool(other.pool)
     {
-        void* ptr = pool->allocate(num_elements * sizeof(T));
-        return static_cast <T*> (ptr);
+        
+    };
+    
+
+    Particle* allocate(std::size_t num_elements)
+    {
+        if (!pool) return nullptr;
+        void* ptr = pool->allocate(num_elements * sizeof(Particle));
+        return static_cast <Particle*> (ptr);
     }
 
-    void deallocate(T* ptr, std::size_t num_elements)
+    void deallocate(Particle* ptr, std::size_t num_elements)
     {
-        pool->deallocate(ptr, num_elements * sizeof(T));
+        pool->deallocate(ptr, num_elements * sizeof(Particle));
     }
 };
 

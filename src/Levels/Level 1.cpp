@@ -6,23 +6,26 @@
 #include "../Game/particleSystem.hh"
 #include <functional>
 #include <algorithm>
+#include <new>
 int mode = 0;
 
 
-//ParticleSystem particleSystem;
-MemoryPool pool = MemoryPool();
-Allocator<Particle> allocator(&pool);
+MemoryPool pool;
+ParticleAllocator allocator(&pool);
+
 ParticleVector Particles(allocator);
 ParticleSystem particleSystem;
+
 
 
 bool ShowFrameworkMenu();
 
 void Level_1_Load()
 {
-	
+	allocator.pool = &pool;
 	
 	particleSystem.Particles = &Particles;
+	//Particle* particle = new(pool.buffer) Particle;
 	
 }
 
@@ -103,4 +106,3 @@ bool ShowFrameworkMenu()
 
 	return isGuiActive;
 }
-

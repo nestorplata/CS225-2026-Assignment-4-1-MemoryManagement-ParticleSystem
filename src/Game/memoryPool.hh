@@ -1,12 +1,14 @@
 #pragma once
-#include <iostream>
+#include <iostream>	
 #include "particle.hh"
+static const int POOL_SIZE = 1000; //number of chunks or slots in the pool
+static const int ITEM_SIZE_IN_BYTES = sizeof(Particle);
+static bool occupied[POOL_SIZE];
+static char buffer[POOL_SIZE * ITEM_SIZE_IN_BYTES];
+
 class MemoryPool
 {
-	static const int POOL_SIZE = 1000; //number of chunks or slots in the pool
-	static const int ITEM_SIZE_IN_BYTES = sizeof(Particle);
-	char buffer[POOL_SIZE * ITEM_SIZE_IN_BYTES];
-	bool occupied[POOL_SIZE] = {false};
+
 public:
 	MemoryPool()
 	{
@@ -16,13 +18,15 @@ public:
 	{
 		for (int i = 0; i < POOL_SIZE; ++i)
 		{
+
 			if (!occupied[i]) {
 				occupied[i] = true;
-				void* address = buffer + i * bytes;
-				return address;
-
+				void* adress = buffer + i * bytes;
+				return adress;
 			}
+			
 		}
+
 		std::abort();
 	}
 
